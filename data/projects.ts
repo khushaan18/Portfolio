@@ -13,45 +13,45 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "adaptive-rag",
+    title: "Adaptive RAG System",
+    tagline: "Retrieval & query routing",
+    description:
+      "Routes each question to uploaded documents, model knowledge, or live web search.",
+    points: [
+      "Built with a three-person team at Neo Skillz. The LangGraph workflow checks retrieved passages for relevance and rewrites the query when results are weak.",
+      "Uses FAISS to search documents, Tavily to search the web, and MongoDB to retain conversation history.",
+    ],
+    stack: ["Python", "LangGraph", "FastAPI", "FAISS", "Tavily", "MongoDB"],
+    repoUrl: "https://github.com/khushaan18/adaptive-rag",
+    metric: { label: "Query routes", value: "3" },
+  },
+  {
     id: "blog-generation-service",
-    title: "Blog Generation Service",
-    tagline: "FastAPI Backend",
+    title: "Agentic Blog Generator",
+    tagline: "Multilingual content API",
     description:
-      "A modular FastAPI backend with dual pipelines — topic-to-content and multilingual routing.",
+      "Turns a topic into a structured blog post in English, Hindi, or French through a FastAPI endpoint.",
     points: [
-      "Generates 600–800-word content in under 3 seconds.",
-      "Pydantic validation and end-to-end tracing for 100% API observability, reflecting production-grade practices.",
+      "A LangGraph workflow generates the title and article, then routes the draft for translation when the requested language is Hindi or French.",
+      "Uses Pydantic to validate the generated output and LangSmith to trace each step of a request.",
     ],
-    stack: ["Python", "FastAPI", "Pydantic", "LangGraph", "LangChain", "Groq API", "LangSmith"],
+    stack: ["Python", "FastAPI", "LangGraph", "LangChain", "Pydantic", "LangSmith"],
     repoUrl: "https://github.com/khushaan18/agentic-ai-blog-generation",
-    metric: { label: "gen time", value: "<3s" },
+    metric: { label: "Languages", value: "3" },
   },
   {
-    id: "multi-service-conversational-system",
-    title: "Multi-Service Conversational System",
-    tagline: "Agentic Architecture",
+    id: "fake-job-posting-detection",
+    title: "Fake Job Posting Detection",
+    tagline: "Applied machine learning",
     description:
-      "A 3-pipeline multi-service architecture with conditional routing and autonomous API integration.",
+      "Flags potentially fraudulent job listings using their text and structured details.",
     points: [
-      "Tavily-powered autonomous API integration cut processing time by 70%.",
-      "Streamlit UI with streamed responses, reducing latency from minutes to under 30 seconds.",
+      "Built during my AI/ML internship at 3Skill using the EMSCAD dataset, where only 866 of 17,880 listings were labeled fraudulent.",
+      "Compared classifiers with stratified splits and evaluated fraud detection using fraud-class F1 and precision-recall AUC.",
     ],
-    stack: ["Python", "LangGraph", "LangChain", "Groq API", "Tavily", "Streamlit"],
-    repoUrl: "https://github.com/khushaan18/Agentic-AI-Chatbot",
-    metric: { label: "latency cut", value: "70%" },
-  },
-  {
-    id: "rag-conversational-qa",
-    title: "RAG-based Conversational Q&A System",
-    tagline: "Retrieval Pipeline",
-    description:
-      "A dual vector store (FAISS + ChromaDB) retrieval pipeline built for precision at low latency.",
-    points: [
-      "500+ chunks indexed with 90%+ retrieval precision and sub-800ms responses.",
-      "Multi-turn memory and a zero-setup Streamlit UI via LangChain LCEL.",
-    ],
-    stack: ["Python", "LangChain", "LCEL", "FAISS", "ChromaDB", "Groq API", "Hugging Face Embeddings", "Streamlit"],
-    repoUrl: "https://github.com/khushaan18/Conversational-RAG-with-PDF-Upload",
-    metric: { label: "precision", value: "90%+" },
+    stack: ["Python", "scikit-learn", "NLTK", "Pandas", "Jupyter"],
+    repoUrl: "https://github.com/khushaan18/fake-job-posting-detection",
+    metric: { label: "Job listings", value: "17,880" },
   },
 ];
